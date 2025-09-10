@@ -1,5 +1,5 @@
 // src/components/Controls.tsx
-import React from "react";
+//import React from "react";
 import { OrbitControls } from "@react-three/drei";
 
 type Props = {

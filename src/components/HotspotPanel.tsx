@@ -1,5 +1,5 @@
 // src/components/HotspotPanel.tsx
-import React from "react";
+//import React from "react";
 import type { Hotspot } from "../types";
 
 type Props = {

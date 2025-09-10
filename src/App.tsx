@@ -1,5 +1,5 @@
 // src/App.tsx
-import React, { useCallback, useState } from "react";
+import  { useCallback, useState } from "react";
 import Scene from "./components/Scene";
 import HotspotPanel from "./components/HotspotPanel";
 import Toolbar from "./components/Toolbar";
@@ -29,6 +29,8 @@ export default function App() {
     if (Array.isArray(payload.hotspots)) setHotspots(payload.hotspots);
   }, []);
 
+  
+
   return (
     <div className="app-root">
       <div className="editor-canvas">
@@ -38,9 +40,6 @@ export default function App() {
           onAddHotspot={addHotspot}
           onUpdateHotspot={(id, p) => updateHotspot(id, p)}
           focus={focus}
-          onModelRefChange={(g) => {
-            // optional: we could store model ref here if needed
-          }}
         />
       </div>
 

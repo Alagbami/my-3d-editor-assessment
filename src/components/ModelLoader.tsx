@@ -25,24 +25,24 @@ export default function ModelLoader({ url, onReady, dracoPath = "/draco/" }: Pro
   }
 
   // useLoader accepts a loader and optional onProgress config via the third param
-  const gltf = useLoader(GLTFLoader, url, (l) => {
-    try {
-      const draco = new DRACOLoader();
-      draco.setDecoderPath(dracoPath);
-      (l as GLTFLoader).setDRACOLoader(draco);
-    } catch {
-      // ignore
-    }
-  }) as any;
-// const gltf = useLoader(GLTFLoader, url, (l) => {
-//   try {
-//     const draco = new DRACOLoader();
-//     draco.setDecoderPath(dracoPath);
-//     (l as GLTFLoader).setDRACOLoader(draco);
-//   } catch {
-//     // ignore
-//   }
-// }) as any;
+  // const gltf = useLoader(GLTFLoader, url, (l) => {
+  //   try {
+  //     const draco = new DRACOLoader();
+  //     draco.setDecoderPath(dracoPath);
+  //     (l as GLTFLoader).setDRACOLoader(draco);
+  //   } catch {
+  //     // ignore
+  //   }
+  // }) as any;
+const gltf = useLoader(GLTFLoader, url, (l) => {
+  try {
+    const draco = new DRACOLoader();
+    draco.setDecoderPath(dracoPath);
+    (l as any).setDRACOLoader(draco); // <- changed to `any`
+  } catch {
+    // ignore
+  }
+}) as any;
   const group = gltf?.scene ? (gltf.scene as THREE.Group) : null;
 
   useEffect(() => {
